@@ -1,4 +1,4 @@
-from cisconfv2.enums import ConfigurationMode, ExecutionContext
+from pytracer.enums import ConfigurationMode, ExecutionContext
 
 class InvalidConfigException(Exception):
     """

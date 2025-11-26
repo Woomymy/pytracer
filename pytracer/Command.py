@@ -1,8 +1,8 @@
 from typing import Callable
 from pydantic import validate_call, ValidationError
 
-from cisconfv2.enums import ExecutionContext, ConfigurationMode
-from cisconfv2.exceptions import InvalidContextException, InvalidConfigModeException
+from pytracer.enums import ExecutionContext, ConfigurationMode
+from pytracer.exceptions import InvalidContextException, InvalidConfigModeException
 
 class Command:
     """

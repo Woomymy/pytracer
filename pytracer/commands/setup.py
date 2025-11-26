@@ -1,8 +1,8 @@
-from cisconfv2.enums import ExecutionContext, ServiceType, BannerType
-from cisconfv2.exceptions import InvalidConfigException
-from cisconfv2.typing import HostnameString, NonEmptyString, OptionalForNo
-from cisconfv2.util import no_if
-from cisconfv2 import Command
+from pytracer.enums import ExecutionContext, ServiceType, BannerType
+from pytracer.exceptions import InvalidConfigException
+from pytracer.typing import HostnameString, NonEmptyString, OptionalForNo
+from pytracer.util import no_if
+from pytracer import Command
 
 @Command(ctxs=[ExecutionContext.ConfigureTerminal])
 def hostname(b, hostname: HostnameString) -> str:

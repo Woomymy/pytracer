@@ -1,7 +1,7 @@
-from cisconfv2 import Command
-from cisconfv2.util import no_if
-from cisconfv2.enums import ExecutionContext, ConfigurationMode
-from cisconfv2.typing import PasswordString
+from pytracer import Command
+from pytracer.util import no_if
+from pytracer.enums import ExecutionContext, ConfigurationMode
+from pytracer.typing import PasswordString
 
 @Command(ctxs=[ExecutionContext.ConfigureTerminal], cfg_modes=[
     ConfigurationMode.Line
