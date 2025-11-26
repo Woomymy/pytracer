@@ -1,12 +1,29 @@
 from enum import Enum
 
 class ExecutionContext(Enum):
-    Privileged = "privileged",
-    Configure_Terminal = "conf_terminal"
+    Privileged = "privileged"
+    ConfigureTerminal = "conf_terminal"
 
 class ConfigurationMode(Enum):
     Interface = "interface"
+    Line = "line"
+    Vlan = "vlan"
 
 class InterfaceType(Enum):
-    Port = ''
-    Vlan = 'vlan'
+    Port = ""
+    Vlan = "vlan"
+
+class LineType(Enum):
+    Console = "console"
+    Vty = "vty"
+    Aux = "aux"
+
+class ServiceType(Enum):
+    Dhcp = "dhcp"
+    Timestamps = "timestamps"
+    PasswordEncryption = "password-encryption"
+    Nagle = "nagle"    
+
+class BannerType(Enum):
+    Motd = "motd"
+    Login = "login"

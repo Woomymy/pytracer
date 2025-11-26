@@ -1,4 +1,4 @@
-from Enums import ConfigurationMode
+from cisconfv2.Enums import ConfigurationMode
 
 class InvalidConfigModeException(Exception):
     """

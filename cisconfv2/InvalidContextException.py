@@ -1,4 +1,4 @@
-from Enums import ExecutionContext
+from cisconfv2.Enums import ExecutionContext
 
 class InvalidContextException(Exception):
     """

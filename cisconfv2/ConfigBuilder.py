@@ -1,9 +1,7 @@
-from Enums import ExecutionContext, InterfaceType, ConfigurationMode
-from Command import Command
-from pydantic import StringConstraints, validate_call
+from cisconfv2.Enums import ExecutionContext, InterfaceType, ConfigurationMode, LineType
+from pydantic import validate_call, Field
 from typing import Annotated
 from contextlib import contextmanager
-
 
 class ConfigBuilder:
     """
@@ -29,7 +27,7 @@ class ConfigBuilder:
             return
 
         # There are only 2 contexts
-        if self.__current_ctx == ExecutionContext.Configure_Terminal:
+        if self.__current_ctx == ExecutionContext.ConfigureTerminal:
             # Go back to privileged
             self._conf_add("end")
         else:
@@ -41,6 +39,7 @@ class ConfigBuilder:
     def get_config_mode(self) -> ConfigurationMode:
         return self.__config_mode
 
+    # Blocks configuration
     @contextmanager
     @validate_call
     def block(self, line: str):
@@ -50,6 +49,33 @@ class ConfigBuilder:
             yield None
         finally:
             self._conf_add("exit")
+
+    @contextmanager
+    @validate_call
+    def line(self, linetype: LineType, lineid: int):
+        self.__config_mode = ConfigurationMode.Line
+        with self.block(f"line {linetype.value} {lineid}"):
+            yield
+
+        self.__config_mode = None
+
+    @contextmanager
+    @validate_call
+    def lines(self, linetype: LineType, rangestart: int, rangeend: int):
+        self.__config_mode = ConfigurationMode.Line
+        with self.block(f"line {linetype.value} {rangestart} {rangeend}"):
+            yield
+
+        self.__config_mode = None
+
+    @contextmanager
+    @validate_call
+    def vlan(self, vlanid: Annotated[int, Field(gt=0, le=4094)]):
+        self.__config_mode = ConfigurationMode.Vlan
+        with self.block(f"vlan {vlanid}"):
+            yield
+
+        self.__config_mode = None
 
     @contextmanager
     @validate_call
@@ -68,9 +94,14 @@ class ConfigBuilder:
 
         self.__config_mode = None
 
-    @Command(ctxs=[ExecutionContext.Configure_Terminal])
-    def hostname(self, hostname: Annotated[str, StringConstraints(min_length=1, max_length=63)]):
-        self.__script.append(f"hostname {hostname}")
+    @contextmanager
+    @validate_call
+    def interfaces(self, rangestring: str):
+        self.__config_mode = ConfigurationMode.Interface
+        with self.block(f"interfaces range {rangestring}"):
+            yield
+        
+        self.__config_mode = None
 
     def print(self):
         print('\n'.join(self.__script))
