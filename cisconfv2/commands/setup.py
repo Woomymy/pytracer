@@ -1,7 +1,8 @@
-from cisconfv2.Enums import ExecutionContext, ServiceType, BannerType
+from cisconfv2.enums import ExecutionContext, ServiceType, BannerType
+from cisconfv2.exceptions import InvalidConfigException
 from cisconfv2.typing import HostnameString, NonEmptyString, OptionalForNo
 from cisconfv2.util import no_if
-from cisconfv2 import InvalidConfigException, Command
+from cisconfv2 import Command
 
 @Command(ctxs=[ExecutionContext.ConfigureTerminal])
 def hostname(b, hostname: HostnameString) -> str:

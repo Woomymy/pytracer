@@ -1,4 +1,4 @@
-from cisconfv2.Enums import ExecutionContext, InterfaceType, ConfigurationMode, LineType
+from cisconfv2.enums import ExecutionContext, InterfaceType, ConfigurationMode, LineType
 from pydantic import validate_call, Field
 from typing import Annotated
 from contextlib import contextmanager
