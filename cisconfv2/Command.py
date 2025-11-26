@@ -1,10 +1,9 @@
 from typing import Callable
-from pydantic import validate_call
+from pydantic import validate_call, ValidationError
 
 from cisconfv2.Enums import ExecutionContext, ConfigurationMode
 from cisconfv2.InvalidContextException import InvalidContextException
 from cisconfv2.InvalidConfigModeException import InvalidConfigModeException
-
 
 class Command:
     """
@@ -33,6 +32,19 @@ class Command:
                         raise InvalidConfigModeException(
                             config_mode, self.__config_modes)
 
-            return destcb._conf_add(validated_func(*args, **kwargs))
+            isno = 'no' in kwargs and kwargs['no'] == True
+            try:
+                return destcb._conf_add(validated_func(*args, **kwargs))
+            except ValidationError as e:
+                if isno:
+                    shouldignore = True
+                    for error in e.errors():
+                        if error["type"] not in ['missing', 'string_too_short']:
+                            shouldignore = False
+
+                    if not shouldignore:
+                        raise
+                else:
+                    raise
 
         return wrap
