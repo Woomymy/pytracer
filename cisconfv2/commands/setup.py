@@ -28,3 +28,9 @@ def ip_domain_lookup(b, *, no: bool = False) -> str:
 @Command(ctxs=[ExecutionContext.ConfigureTerminal])
 def banner(b, bannertype: BannerType, message: OptionalForNo[NonEmptyString], *, no: bool = False) -> str:
     return no_if(no, f"banner {bannertype.value}", f"\"{message}\"")
+
+@Command(ctxs=[ExecutionContext.Privileged])
+def save_running_config(b) -> str:
+    b._conf_add("copy running-config startup-config")
+    return ""
+
