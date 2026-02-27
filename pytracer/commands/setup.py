@@ -1,8 +1,14 @@
-from pytracer.enums import ExecutionContext, ServiceType, BannerType
+from pytracer.enums import ExecutionContext, ServiceType, BannerType, ConfigurationMode
 from pytracer.exceptions import InvalidConfigException
 from pytracer.typing import HostnameString, NonEmptyString, OptionalForNo
 from pytracer.util import no_if
 from pytracer import Command
+
+@Command(
+    ctxs = [ctx for ctx in ExecutionContext],
+    cfg_modes=[mode for mode in ConfigurationMode] + [None])
+def raw(b, command: str) -> str:
+    return command
 
 @Command(ctxs=[ExecutionContext.ConfigureTerminal])
 def hostname(b, hostname: HostnameString) -> str:
