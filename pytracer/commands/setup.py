@@ -11,8 +11,8 @@ def raw(b, command: str) -> str:
     return command
 
 @Command(ctxs=[ExecutionContext.ConfigureTerminal])
-def hostname(b, hostname: HostnameString) -> str:
-    return f"hostname {hostname}"
+def hostname(b, hostname: OptionalForNo[HostnameString], *, no: bool = False) -> str:
+    return no_if(no, "hostname", hostname)
 
 @Command(ctxs=[ExecutionContext.ConfigureTerminal])
 def service_enable(b, servicetype: ServiceType, options: NonEmptyString | None = None, *, no: bool = False):
@@ -25,8 +25,8 @@ def service_enable(b, servicetype: ServiceType, options: NonEmptyString | None =
         return no_if(no, f"service {servicetype}")
 
 @Command(ctxs=[ExecutionContext.ConfigureTerminal])
-def enable_secret(b, secret: NonEmptyString) -> str:
-    return f"enable secret {secret}"
+def enable_secret(b, secret: OptionalForNo[NonEmptyString], *, no: bool = False) -> str:
+    return no_if(no, f"enable secret", secret)
 
 @Command(ctxs=[ExecutionContext.ConfigureTerminal])
 def ip_domain_lookup(b, *, no: bool = False) -> str:
