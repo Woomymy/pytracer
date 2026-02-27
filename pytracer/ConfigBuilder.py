@@ -63,7 +63,7 @@ class ConfigBuilder:
     @validate_call
     def line(self, linetype: LineType, lineid: int):
         self.__config_mode = ConfigurationMode.Line
-        with self.block(f"line {linetype.value} {lineid}"):
+        with self.block(f"line {linetype} {lineid}"):
             yield
 
         self.__config_mode = None
@@ -72,7 +72,7 @@ class ConfigBuilder:
     @validate_call
     def lines(self, linetype: LineType, rangestart: int, rangeend: int):
         self.__config_mode = ConfigurationMode.Line
-        with self.block(f"line {linetype.value} {rangestart} {rangeend}"):
+        with self.block(f"line {linetype} {rangestart} {rangeend}"):
             yield
 
         self.__config_mode = None
@@ -94,7 +94,7 @@ class ConfigBuilder:
             line = f"interface {interfacename}"
         else:
             # interface vlan 20
-            line = f"interface {interfacetype.value} {interfacename}"
+            line = f"interface {interfacetype} {interfacename}"
 
         self.__config_mode = ConfigurationMode.Interface
 

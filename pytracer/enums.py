@@ -1,29 +1,29 @@
-from enum import Enum
+from enum import StrEnum
 
-class ExecutionContext(Enum):
+class ExecutionContext(StrEnum):
     Privileged = "privileged"
     ConfigureTerminal = "conf_terminal"
 
-class ConfigurationMode(Enum):
+class ConfigurationMode(StrEnum):
     Interface = "interface"
     Line = "line"
     Vlan = "vlan"
 
-class InterfaceType(Enum):
+class InterfaceType(StrEnum):
     Port = ""
     Vlan = "vlan"
 
-class LineType(Enum):
+class LineType(StrEnum):
     Console = "console"
     Vty = "vty"
     Aux = "aux"
 
-class ServiceType(Enum):
+class ServiceType(StrEnum):
     Dhcp = "dhcp"
     Timestamps = "timestamps"
     PasswordEncryption = "password-encryption"
     Nagle = "nagle"    
 
-class BannerType(Enum):
+class BannerType(StrEnum):
     Motd = "motd"
     Login = "login"
