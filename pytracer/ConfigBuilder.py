@@ -14,8 +14,17 @@ class ConfigBuilder:
         self.__script = []
 
     @validate_call
-    def _conf_add(self, line: str) -> None:
-        self.__script.append(line)
+    def _conf_add(self, line: str, indent_depth: int = -1) -> None:
+        if indent_depth == -1:
+            if self.__current_ctx == ExecutionContext.ConfigureTerminal:
+                if self.__config_mode is not None:
+                    indent_depth = 2
+                else:
+                    indent_depth = 1
+            elif self.__current_ctx == ExecutionContext.Privileged:
+                indent_depth = 0
+        
+        self.__script.append("    " * indent_depth + line)
 
     @validate_call
     def get_current_ctx(self) -> ExecutionContext:
@@ -29,10 +38,10 @@ class ConfigBuilder:
         # There are only 2 contexts
         if self.__current_ctx == ExecutionContext.ConfigureTerminal:
             # Go back to privileged
-            self._conf_add("end")
+            self._conf_add("end", 0)
         else:
             # Go to conf t
-            self._conf_add("conf t")
+            self._conf_add("conf t", 0)
 
         self.__current_ctx = ctx
 
@@ -43,12 +52,12 @@ class ConfigBuilder:
     @contextmanager
     @validate_call
     def block(self, line: str):
-        self._conf_add(line)
+        self._conf_add(line, 1)
 
         try:
             yield None
         finally:
-            self._conf_add("exit")
+            self._conf_add("exit", 1)
 
     @contextmanager
     @validate_call
