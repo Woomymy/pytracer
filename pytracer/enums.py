@@ -31,3 +31,9 @@ class ServiceType(StrEnum):
 class BannerType(StrEnum):
     Motd = "motd"
     Login = "login"
+
+class LineTransportInput(StrEnum):
+    Telnet = "telnet"
+    SSH = "ssh"
+    All = "all"
+    TransportNone = "none"

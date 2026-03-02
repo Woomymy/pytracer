@@ -15,6 +15,7 @@ class Command:
         self.__config_modes = cfg_modes
 
     def __call__(self, gen_func: Callable):
+        # TOOD: Fix validation
         validated_func = validate_call(gen_func)
 
         def wrap(*args, **kwargs):
@@ -38,11 +39,13 @@ class Command:
                 if isno:
                     shouldignore = True
                     for error in e.errors():
-                        if error["type"] not in ['missing', 'string_too_short']:
+                        if error["type"] not in ['missing', 'missing_argument', 'string_too_short']:
                             shouldignore = False
 
                     if not shouldignore:
                         raise
+                    else:
+                        return destcb._conf_add(gen_func(*args, **kwargs))
                 else:
                     raise
 
