@@ -2,7 +2,9 @@ from pytracer.enums import ExecutionContext, ServiceType, BannerType, Configurat
 from pytracer.exceptions import InvalidConfigException
 from pytracer.typing import HostnameString, NonEmptyString, OptionalForNo
 from pytracer.util import no_if
-from pytracer import Command
+from pytracer import Command, ConfigBuilder
+
+from ipaddress import IPv4Address
 
 @Command(
     ctxs = [ctx for ctx in ExecutionContext],
@@ -37,6 +39,10 @@ def banner(b, bannertype: BannerType, message: OptionalForNo[NonEmptyString], *,
     return no_if(no, f"banner {bannertype}", message)
 
 @Command(ctxs=[ExecutionContext.Privileged])
-def save_running_config(b) -> str:
+def save_running_config(b: ConfigBuilder) -> str:
     b._conf_add("copy running-config startup-config")
     return ""
+
+@Command(ctxs=[ExecutionContext.ConfigureTerminal])
+def ip_default_gateway(b, gateway: IPv4Address, *, no: bool = False):
+    return no_if(no, "ip default-gateway", str(gateway))
