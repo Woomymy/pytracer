@@ -47,3 +47,10 @@ class Command:
                     raise
 
         return wrap
+
+class InterfaceCommand(Command):
+    def __init__(self) -> None:
+        super().__init__(
+            ctxs=[ExecutionContext.ConfigureTerminal],
+            cfg_modes=[ConfigurationMode.Interface]
+        )

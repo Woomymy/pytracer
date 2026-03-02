@@ -18,6 +18,10 @@ class LineType(StrEnum):
     Vty = "vty"
     Aux = "aux"
 
+class SwitchPortMode(StrEnum):
+    Access = "access"
+    Trunk = "trunk"
+
 class ServiceType(StrEnum):
     Dhcp = "dhcp"
     Timestamps = "timestamps"

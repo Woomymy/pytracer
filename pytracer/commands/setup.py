@@ -39,7 +39,7 @@ def banner(b, bannertype: BannerType, message: OptionalForNo[NonEmptyString], *,
     return no_if(no, f"banner {bannertype}", message)
 
 @Command(ctxs=[ExecutionContext.Privileged])
-def save_running_config(b: ConfigBuilder) -> str:
+def save_running_config(b) -> str:
     b._conf_add("copy running-config startup-config")
     return ""
 
