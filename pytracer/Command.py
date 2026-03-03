@@ -4,6 +4,7 @@ from inspect import signature
 
 from pytracer.enums import ExecutionContext, ConfigurationMode
 from pytracer.exceptions import InvalidContextException, InvalidConfigModeException
+from pytracer.globals import config_builder
 from pytracer.typing import OptionalIfNo, validate_nocall, remove_container_type_if
 from pytracer.util import deepcopy_function
 
@@ -27,16 +28,14 @@ class Command:
             is_no = sig.arguments.get('no', False)
             remove_container_type_if(not is_no, annotated_func, OptionalIfNo)
             
-            destcb = args[0]
-
             if len(self.__expected_ctxs) != 0:
-                ctx = destcb.get_current_ctx()
+                ctx = config_builder.get_current_ctx()
 
                 if ctx not in self.__expected_ctxs:
                     raise InvalidContextException(ctx, self.__expected_ctxs)
 
                 if ctx == ExecutionContext.ConfigureTerminal:
-                    config_mode = destcb.get_config_mode()
+                    config_mode = config_builder.get_config_mode()
                     if config_mode not in self.__config_modes:
                         raise InvalidConfigModeException(
                             config_mode, self.__config_modes)
@@ -46,9 +45,9 @@ class Command:
 
             if type(res) == list:
                 for line in res:
-                    destcb._conf_add(line)
+                    config_builder._conf_add(line)
             else:
-                destcb._conf_add(res)
+                config_builder._conf_add(res)
 
         return wrap
 

@@ -5,7 +5,7 @@ from pytracer.typing import OptionalIfNo
 from ipaddress import IPv4Address
 
 @InterfaceCommand()
-def ip_address(b, ipaddress: OptionalIfNo[IPv4Address] = None, netmask: OptionalIfNo[IPv4Address] = None, *, no: bool = False):
+def ip_address(ipaddress: OptionalIfNo[IPv4Address] = None, netmask: OptionalIfNo[IPv4Address] = None, *, no: bool = False):
     return no_if(
         no,
         "ip address",
@@ -13,19 +13,19 @@ def ip_address(b, ipaddress: OptionalIfNo[IPv4Address] = None, netmask: Optional
     )
 
 @InterfaceCommand()
-def shutdown(b, *, no: bool = False):
+def shutdown(*, no: bool = False):
     return no_if(no, "shutdown")
 
 @InterfaceCommand()
-def description(b, description: OptionalIfNo[str] = None, *, no: bool = False):
+def description(description: OptionalIfNo[str] = None, *, no: bool = False):
     return no_if(no, "description", description)
 
 @InterfaceCommand()
-def switchport_mode(b, mode: SwitchPortMode, *, no: bool = False):
+def switchport_mode(mode: SwitchPortMode, *, no: bool = False):
     return no_if(no, f"switchport mode {mode}")
 
 @InterfaceCommand()
-def switchport_access_vlan(b, vid: int):
+def switchport_access_vlan(vid: int):
     return f"switchport access vlan {vid}"
 
 @InterfaceCommand()

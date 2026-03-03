@@ -4,7 +4,7 @@ from pytracer import ConfigureTerminalCommand
 from typing import Optional
 
 @ConfigureTerminalCommand()
-def ip_route(b, prefix: IPAddress, mask: IPAddress, hop_ip: IPAddress, distance: Optional[int] = None, tag: Optional[str] = None, permanent: bool = False, *, no: bool = False):
+def ip_route(prefix: IPAddress, mask: IPAddress, hop_ip: IPAddress, distance: Optional[int] = None, tag: Optional[str] = None, permanent: bool = False, *, no: bool = False):
     params = format_optionals_in_order([distance, tag, "permanent" if permanent else None], "ip route")
 
     return no_if(no, f"ip route {prefix} {mask} {hop_ip}", params)

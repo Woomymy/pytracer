@@ -5,5 +5,5 @@ from pytracer import Command
 @Command(ctxs=[ExecutionContext.ConfigureTerminal], cfg_modes=[
     ConfigurationMode.Vlan
 ])
-def set_name(b, name: NonEmptyString) -> str:
+def set_name(name: NonEmptyString) -> str:
     return f"name {name}"
