@@ -32,23 +32,10 @@ class Command:
                         raise InvalidConfigModeException(
                             config_mode, self.__config_modes)
 
-            isno = 'no' in kwargs and kwargs['no'] == True
-            try:
-                return destcb._conf_add(validated_func(*args, **kwargs))
-            except ValidationError as e:
-                if isno:
-                    shouldignore = True
-                    for error in e.errors():
-                        if error["type"] not in ['missing', 'missing_argument', 'string_too_short']:
-                            shouldignore = False
+            return destcb._conf_add(validated_func(*args, **kwargs))
 
-                    if not shouldignore:
-                        raise
-                    else:
-                        return destcb._conf_add(gen_func(*args, **kwargs))
-                else:
-                    raise
-
+        wrap.__doc__ = gen_func.__doc__
+        wrap.__annotations__ = gen_func.__annotations__
         return wrap
 
 class InterfaceCommand(Command):
