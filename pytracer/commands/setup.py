@@ -37,9 +37,8 @@ def banner(b, bannertype: BannerType, message: OptionalIfNo[NonEmptyString] = No
     return no_if(no, f"banner {bannertype}", message)
 
 @PrivilegedCommand()
-def save_running_config(b) -> str:
-    b._conf_add("copy running-config startup-config")
-    return ""
+def save_running_config(b) -> list[str]:
+    return ["copy running-config startup-config", ""]
 
 @ConfigureTerminalCommand()
 def ip_default_gateway(b, gateway: OptionalIfNo[IPv4Address], *, no: bool = False):

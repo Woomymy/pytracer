@@ -42,8 +42,13 @@ class Command:
                             config_mode, self.__config_modes)
 
             validate_nocall(annotated_func, **sig.arguments)
-            return destcb._conf_add(
-                gen_func(*args, **kwargs))
+            res = gen_func(*args, **kwargs)
+
+            if type(res) == list:
+                for line in res:
+                    destcb._conf_add(line)
+            else:
+                destcb._conf_add(res)
 
         return wrap
 
