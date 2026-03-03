@@ -26,15 +26,17 @@ with cb.interface("G0/0"):
     ip_address(cb,
         IPv4Address("192.168.0.36"),
         IPv4Address("255.255.255.0"))
+    
+    ip_address(cb, no=True)
 
 ip_default_gateway(cb, IPv4Address("192.168.0.1"))
 
-banner(cb, BannerType.Motd)
+banner(cb, BannerType.Motd, no=True)
 
 ip_route(cb, IPv4Address("0.0.0.0"), IPv4Address("0.0.0.0"), IPv4Address("192.168.0.1"))
 
 user(cb, "user", "password")
-ip_domain_name(cb)
+ip_domain_name(cb, no=True)
 
 with cb.lines(LineType.Vty, VTY_LINE_START, VTY_LINE_END):
     transport_input(cb, [LineTransportInput.SSH, LineTransportInput.Telnet])

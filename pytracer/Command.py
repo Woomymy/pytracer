@@ -47,9 +47,50 @@ class Command:
 
         return wrap
 
-class InterfaceCommand(Command):
+class UniversalCommand(Command):
+    """
+    A command that can run everywhere (in all configuration modes and contexes)
+    """
+    def __init__(self):
+        super().__init__(
+            ctxs = [ctx for ctx in ExecutionContext],
+            cfg_modes=[mode for mode in ConfigurationMode] + [None]
+        )
+
+class PrivilegedCommand(Command):
+    """
+    A command that should be run in privileged mode (enable)
+    """
     def __init__(self) -> None:
         super().__init__(
+            ctxs=[ExecutionContext.Privileged],
+            cfg_modes=[None]
+        )
+
+class ConfigureTerminalCommand(Command):
+    """
+    A command that should be run in the global configuration mode (`configure terminal`)
+    """
+    def __init__(self, cfg_modes: list[ConfigurationMode | None] = [None]) -> None:
+        super().__init__(
             ctxs=[ExecutionContext.ConfigureTerminal],
-            cfg_modes=[ConfigurationMode.Interface]
+            cfg_modes=cfg_modes
+        )
+
+class InterfaceCommand(ConfigureTerminalCommand):
+    """
+    Command that should be run in interface configuration mode
+    """
+    def __init__(self) -> None:
+        super().__init__(
+            [ConfigurationMode.Interface]
+        )
+
+class LineCommand(ConfigureTerminalCommand):
+    """
+    Command that should be run in line configuration mode
+    """
+    def __init__(self) -> None:
+        super().__init__(
+            [ConfigurationMode.Line]
         )
