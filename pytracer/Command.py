@@ -1,8 +1,11 @@
 from typing import Callable
-from pydantic import validate_call, ValidationError
+from pydantic import validate_call
+from inspect import signature
 
 from pytracer.enums import ExecutionContext, ConfigurationMode
 from pytracer.exceptions import InvalidContextException, InvalidConfigModeException
+from pytracer.typing import OptionalIfNo, validate_nocall, remove_container_type_if
+from pytracer.util import deepcopy_function
 
 class Command:
     """
@@ -15,11 +18,17 @@ class Command:
         self.__config_modes = cfg_modes
 
     def __call__(self, gen_func: Callable):
-        # TOOD: Fix validation
-        validated_func = validate_call(gen_func)
-
         def wrap(*args, **kwargs):
+            annotated_func = deepcopy_function(gen_func)
+
+            sig = signature(annotated_func).bind(*args, **kwargs)
+            sig.apply_defaults()
+
+            is_no = sig.arguments.get('no', False)
+            remove_container_type_if(not is_no, annotated_func, OptionalIfNo)
+            
             destcb = args[0]
+
             if len(self.__expected_ctxs) != 0:
                 ctx = destcb.get_current_ctx()
 
@@ -32,10 +41,10 @@ class Command:
                         raise InvalidConfigModeException(
                             config_mode, self.__config_modes)
 
-            return destcb._conf_add(validated_func(*args, **kwargs))
+            validate_nocall(annotated_func, **sig.arguments)
+            return destcb._conf_add(
+                gen_func(*args, **kwargs))
 
-        wrap.__doc__ = gen_func.__doc__
-        wrap.__annotations__ = gen_func.__annotations__
         return wrap
 
 class InterfaceCommand(Command):
