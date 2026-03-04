@@ -10,7 +10,7 @@ def no_if(no: bool, command: str, optparams: str = "") -> str:
     if no:
         return f"no {command}"
     else:
-        return f"{command} {optparams}"
+        return f"{command} {optparams}".strip()
 
 def format_optionals_in_order(options: list, command: str = "") -> str:
     """
