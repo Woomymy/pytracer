@@ -41,7 +41,7 @@ class ConfigBuilder:
             self._conf_add("end", 0)
         else:
             # Go to conf t
-            self._conf_add("conf t", 0)
+            self._conf_add("configure terminal", 0)
 
         self.__current_ctx = ctx
 
@@ -112,5 +112,8 @@ class ConfigBuilder:
         
         self.__config_mode = None
 
-    def print(self):
+    def print(self): # pragma: no cover
         print('\n'.join(self.__script))
+
+    def get_script(self) -> list[str]:
+        return self.__script
