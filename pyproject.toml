@@ -12,3 +12,8 @@ dependencies = [
     "pydantic",
     "coverage"
 ]
+
+[tool.coverage.run]
+omit = [
+    "pytracer/exceptions.py"
+]
