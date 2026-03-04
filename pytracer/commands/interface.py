@@ -33,7 +33,7 @@ def switchport_trunk_native_vlan(vid: int):
     return f"switchport trunk native vlan {vid}"
 
 @InterfaceCommand()
-def switchport_trunk_native_vlan(vids: list[int]):
+def switchport_trunk_allowed_vlans(vids: list[int]):
     return f"switchport trunk allowed vlan {vids.join(',')}"
 
 @InterfaceCommand()
