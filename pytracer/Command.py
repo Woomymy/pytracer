@@ -2,9 +2,9 @@ from typing import Callable
 from pydantic import validate_call
 from inspect import signature
 
+from pytracer import ConfigBuilder
 from pytracer.enums import ExecutionContext, ConfigurationMode
 from pytracer.exceptions import InvalidContextException, InvalidConfigModeException
-from pytracer.globals import config_builder
 from pytracer.typing import OptionalIfNo, validate_nocall, remove_container_type_if
 from pytracer.util import deepcopy_function
 
@@ -21,6 +21,7 @@ class Command:
     def __call__(self, gen_func: Callable):
         def wrap(*args, **kwargs):
             annotated_func = deepcopy_function(gen_func)
+            config_builder = ConfigBuilder()
 
             sig = signature(annotated_func).bind(*args, **kwargs)
             sig.apply_defaults()

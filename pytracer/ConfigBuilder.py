@@ -1,17 +1,35 @@
 from pytracer.enums import ExecutionContext, InterfaceType, ConfigurationMode, LineType
 from pydantic import validate_call, Field
-from typing import Annotated
+from typing import Annotated, Optional, Self
 from contextlib import contextmanager
 
 class ConfigBuilder:
     """
     Cisco configuration builder with some checks enabled by default
     """
+    _instance: Optional[Self] = None
 
-    def __init__(self):
+    def __new__(cls):
+        if cls._instance is None:
+            cls._instance = super().__new__(cls)
+            cls._instance.__initialized = False
+        return cls._instance
+    
+    def reset(self):
         self.__current_ctx = ExecutionContext.Privileged
         self.__config_mode = None
         self.__script = []
+
+    def __init__(self):
+        if self.__initialized:
+            return
+        self.__initialized = True
+        self.reset()
+    
+    @classmethod
+    def reset_instance(cls):
+        if cls._instance is not None:
+            cls._instance.reset()
 
     @validate_call
     def _conf_add(self, line: str, indent_depth: int = -1) -> None:
@@ -41,7 +59,7 @@ class ConfigBuilder:
             self._conf_add("end", 0)
         else:
             # Go to conf t
-            self._conf_add("conf t", 0)
+            self._conf_add("configure terminal", 0)
 
         self.__current_ctx = ctx
 
@@ -112,5 +130,8 @@ class ConfigBuilder:
         
         self.__config_mode = None
 
-    def print(self):
+    def print(self): # pragma: no cover
         print('\n'.join(self.__script))
+
+    def get_script(self) -> list[str]:
+        return self.__script

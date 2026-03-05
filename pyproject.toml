@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pytracer"
+version = "1.0.0"
+dependencies = [
+    "requests",
+    'importlib-metadata; python_version<"3.11"',
+    "pytest",
+    "pydantic",
+    "coverage"
+]
+
+[tool.coverage.run]
+omit = [
+    "pytracer/exceptions.py"
+]

@@ -1,11 +1,12 @@
-from pytracer import ExecutionContext
+from pytracer import ConfigBuilder
 from pytracer.commands import *
 from pytracer.enums import *
 from pytracer.constants import *
-from pytracer.globals import config_builder
 
 ENABLE_PW = "class"
 CONSOLE_PW = "cisco"
+
+config_builder = ConfigBuilder()
 
 config_builder.switch_to_context(ExecutionContext.ConfigureTerminal)
 
