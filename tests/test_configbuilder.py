@@ -1,6 +1,10 @@
 from pytracer import ConfigBuilder, ExecutionContext, ConfigurationMode
-from pytracer.globals import set_config_builder, config_builder
 from pytracer.enums import LineType, InterfaceType
+from pytest import fixture
+
+@fixture(autouse=True)
+def reset_config_builder():
+    ConfigBuilder.reset_instance()
 
 class TestConfigBuilder():
     def test_set_context(self):
@@ -8,8 +12,7 @@ class TestConfigBuilder():
         Checks if context is always ExecutionContext.Privileged when starting
         and changing to configureterminal works
         """
-        cb = ConfigBuilder()
-        set_config_builder(cb)
+        config_builder = ConfigBuilder()
 
         assert config_builder.get_current_ctx() == ExecutionContext.Privileged
 
@@ -34,7 +37,6 @@ class TestConfigBuilder():
         and changing to configureterminal works
         """
         cb = ConfigBuilder()
-        set_config_builder(cb)
 
         cb._conf_add('hello world')
         script = ['hello world']
@@ -45,7 +47,6 @@ class TestConfigBuilder():
         Check if indent works fine by default
         """
         cb = ConfigBuilder()
-        set_config_builder(cb)
         script = []
 
         cb.switch_to_context(ExecutionContext.ConfigureTerminal)
@@ -75,7 +76,6 @@ class TestConfigBuilder():
         Checks if cfg_mode is always set correctly
         """
         cb = ConfigBuilder()
-        set_config_builder(cb)
 
         cb.switch_to_context(ExecutionContext.ConfigureTerminal)
         assert cb.get_config_mode() == None
