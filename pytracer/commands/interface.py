@@ -34,7 +34,7 @@ def switchport_trunk_native_vlan(vid: int):
 
 @InterfaceCommand()
 def switchport_trunk_allowed_vlans(vids: list[int]):
-    return f"switchport trunk allowed vlan {vids.join(',')}"
+    return f"switchport trunk allowed vlan {','.join(str(vid) for vid in vids)}"
 
 @InterfaceCommand()
 def encapsulation_dot1q(vlanid: OptionalIfNo[str] = None, native: bool = False, *, no: bool = False):
