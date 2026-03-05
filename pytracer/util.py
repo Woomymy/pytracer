@@ -1,10 +1,11 @@
 from types import FunctionType
+from typing import Optional
 from copy import deepcopy
 from pydantic import validate_call
 from pytracer.typing import NonEmptyString
 
 @validate_call
-def no_if(no: bool, command: NonEmptyString, optparams: str = "") -> str:
+def no_if(no: bool, command: NonEmptyString, optparams: Optional[str] = None) -> str:
     """
     Returns "no <command>" if the "no" input is true. Otherwise, returns
     command + optparams
@@ -13,7 +14,7 @@ def no_if(no: bool, command: NonEmptyString, optparams: str = "") -> str:
     if no:
         return f"no {command}"
     else:
-        return f"{command} {optparams}".strip()
+        return f"{command} {optparams if optparams is not None else ""}".strip()
 
 @validate_call
 def format_optionals_in_order(options: list, command: str = "") -> str:
