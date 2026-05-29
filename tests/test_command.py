@@ -1,11 +1,16 @@
+"""
+Performs tests on Command
+"""
+
 from pydantic import ValidationError
+from pytest import raises, fixture
 
 from pytracer.exceptions import InvalidContextException, InvalidConfigModeException
 from pytracer.typing import NonEmptyString, OptionalIfNo
 from pytracer.enums import LineType, ExecutionContext
-from pytracer import ConfigureTerminalCommand, LineCommand, PrivilegedCommand, ConfigBuilder, UniversalCommand, InterfaceCommand
+from pytracer import ConfigureTerminalCommand, LineCommand, PrivilegedCommand, \
+    ConfigBuilder, UniversalCommand, InterfaceCommand
 
-from pytest import raises, fixture
 
 @fixture(autouse=True)
 def reset_config_builder():

@@ -1,7 +1,7 @@
-from pytracer.enums import ExecutionContext, InterfaceType, ConfigurationMode, LineType
-from pydantic import validate_call, Field
 from typing import Annotated, Optional, Self
 from contextlib import contextmanager
+from pytracer.enums import ExecutionContext, InterfaceType, ConfigurationMode, LineType
+from pydantic import validate_call, Field
 
 class ConfigBuilder:
     """
@@ -32,7 +32,7 @@ class ConfigBuilder:
             cls._instance.reset()
 
     @validate_call
-    def _conf_add(self, line: str, indent_depth: int = -1) -> None:
+    def conf_add(self, line: str, indent_depth: int = -1) -> None:
         if indent_depth == -1:
             if self.__current_ctx == ExecutionContext.ConfigureTerminal:
                 if self.__config_mode is not None:
@@ -56,10 +56,10 @@ class ConfigBuilder:
         # There are only 2 contexts
         if self.__current_ctx == ExecutionContext.ConfigureTerminal:
             # Go back to privileged
-            self._conf_add("end", 0)
+            self.conf_add("end", 0)
         else:
             # Go to conf t
-            self._conf_add("configure terminal", 0)
+            self.conf_add("configure terminal", 0)
 
         self.__current_ctx = ctx
 
@@ -70,12 +70,12 @@ class ConfigBuilder:
     @contextmanager
     @validate_call
     def block(self, line: str):
-        self._conf_add(line, 1)
+        self.conf_add(line, 1)
 
         try:
             yield None
         finally:
-            self._conf_add("exit", 1)
+            self.conf_add("exit", 1)
 
     @contextmanager
     @validate_call

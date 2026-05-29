@@ -38,7 +38,7 @@ class TestConfigBuilder():
         """
         cb = ConfigBuilder()
 
-        cb._conf_add('hello world')
+        cb.conf_add('hello world')
         script = ['hello world']
         assert cb.get_script() == script
 
@@ -50,14 +50,14 @@ class TestConfigBuilder():
         script = []
 
         cb.switch_to_context(ExecutionContext.ConfigureTerminal)
-        cb._conf_add('hello')
+        cb.conf_add('hello')
         script.append('configure terminal')
         script.append('    hello')
 
         assert cb.get_script() == script
 
         with cb.line(LineType.Vty, 0):
-            cb._conf_add('hello')
+            cb.conf_add('hello')
         
         # depth for configure terminal + line vty
         script.append('    line vty 0')
@@ -67,7 +67,7 @@ class TestConfigBuilder():
         assert cb.get_script() == script
 
         # Manual indent
-        cb._conf_add('hello world', 1)
+        cb.conf_add('hello world', 1)
         script.append('    hello world')
         assert cb.get_script() == script
 

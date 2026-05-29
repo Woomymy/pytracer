@@ -1,3 +1,7 @@
+"""
+Enumerations for command paramters
+"""
+
 from enum import StrEnum
 
 class ExecutionContext(StrEnum):

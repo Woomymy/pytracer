@@ -1,3 +1,7 @@
+"""
+Constants
+"""
+
 VTY_LINE_START = 0
 VTY_LINE_END = 15
 

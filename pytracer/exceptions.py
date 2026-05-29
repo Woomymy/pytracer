@@ -1,3 +1,6 @@
+"""
+Custom exceptions
+"""
 from pytracer.enums import ConfigurationMode, ExecutionContext
 
 class InvalidConfigException(Exception):
@@ -34,4 +37,3 @@ class InvalidContextException(Exception):
 
     def __str__(self) -> str:
         return f"Found: {self.__found}, wanted: {self.__expected}"
-
