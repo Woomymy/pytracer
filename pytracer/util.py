@@ -1,6 +1,11 @@
+"""
+Utility functions
+"""
+
 from types import FunctionType
 from typing import Optional
 from copy import deepcopy
+
 from pydantic import validate_call
 from pytracer.typing import NonEmptyString
 

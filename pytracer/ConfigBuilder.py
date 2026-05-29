@@ -1,7 +1,7 @@
-from pytracer.enums import ExecutionContext, InterfaceType, ConfigurationMode, LineType
-from pydantic import validate_call, Field
 from typing import Annotated, Optional, Self
 from contextlib import contextmanager
+from pytracer.enums import ExecutionContext, InterfaceType, ConfigurationMode, LineType
+from pydantic import validate_call, Field
 
 class ConfigBuilder:
     """
