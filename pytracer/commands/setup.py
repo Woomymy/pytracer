@@ -53,5 +53,9 @@ def ip_domain_name(name: OptionalIfNo[NonEmptyString] = None, *, no: bool = Fals
     return no_if(no, f"ip domain-name", name)
 
 @ConfigureTerminalCommand()
+def ip_ssh_version_2():
+    return "ip ssh version 2"
+
+@ConfigureTerminalCommand()
 def crypto_key_gen_rsa(modulus: int = 4096):
     return f"crypto key generate rsa general-keys modulus {modulus}"

@@ -1,8 +1,20 @@
 from pytracer import InterfaceCommand
 from pytracer.util import no_if
-from pytracer.enums import SwitchPortMode
+from pytracer.enums import SwitchPortMode, DuplexMode, EthernetSpeedMode
 from pytracer.typing import OptionalIfNo
 from ipaddress import IPv4Address
+
+@InterfaceCommand()
+def duplex(mode: DuplexMode):
+    return f"duplex {mode}"
+
+@InterfaceCommand()
+def speed(speed: EthernetSpeedMode):
+    return f"speed {speed}"
+
+@InterfaceCommand()
+def mdix_auto(*, no: bool = False):
+    return no_if(no, "mdix auto")
 
 @InterfaceCommand()
 def ip_address(ipaddress: OptionalIfNo[IPv4Address] = None, netmask: OptionalIfNo[IPv4Address] = None, *, no: bool = False):

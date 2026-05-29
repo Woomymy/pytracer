@@ -41,3 +41,14 @@ class LineTransportInput(StrEnum):
     SSH = "ssh"
     All = "all"
     TransportNone = "none"
+
+class EthernetSpeedMode(StrEnum):
+    Fast = "100"
+    Giga = "1000"
+    Auto = "auto"
+
+class DuplexMode(StrEnum):
+    Auto = "auto"
+    Full = "full"
+    Half = "half"
+
