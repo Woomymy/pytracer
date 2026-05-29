@@ -23,6 +23,7 @@ with config_builder.line(LineType.Aux, AUX_LINE_START):
     line_exec(no=True)
 
 with config_builder.interface("G0/0"):
+    speed(EthernetSpeedMode.Auto)
     ip_address(IPv4Address("192.168.0.36"),
         IPv4Address("255.255.255.0"))
     
